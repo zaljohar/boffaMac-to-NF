@@ -47,7 +47,18 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y bubblewrap zstd
             bwrap --version
-            bwrap --unshare-all --ro-bind / / --dev /dev --proc /proc -- /usr/bin/true
+            # Ubuntu 24.04 restricts user namespaces. Grant this permission
+            # only to the packaged Bubblewrap executable on this runner.
+            probe=(bwrap --unshare-all --ro-bind / / --dev /dev --proc /proc -- /usr/bin/true)
+            if ! "${probe[@]}"; then
+              sudo apparmor_parser -r <<'PROFILE'
+          abi <abi/4.0>,
+          profile bwrap /usr/bin/bwrap flags=(unconfined) {
+            userns,
+          }
+          PROFILE
+              "${probe[@]}"
+            fi
             curl -fLsS --retry 4 -o lean.tar.zst \
               https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
             echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  lean.tar.zst" | sha256sum -c -
