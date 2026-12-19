@@ -1,0 +1,801 @@
+% Self-contained manuscript. Compile twice with pdfLaTeX, or use latexmk -pdf.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[sc]{mathpazo}
+\usepackage{microtype}
+\usepackage[a4paper,textwidth=154mm,textheight=235mm,top=30mm,headheight=23pt,headsep=10mm,footskip=15mm]{geometry}
+\usepackage{booktabs,tabularx,array,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage[unicode,pdfencoding=auto]{hyperref}
+\definecolor{ink}{HTML}{193B54}
+\definecolor{shade}{HTML}{465E69}
+\definecolor{link}{HTML}{115A70}
+\definecolor{rulecolor}{HTML}{A6B7BF}
+\hypersetup{colorlinks=true,citecolor=link,linkcolor=link,urlcolor=link,
+ pdftitle={Boffa-MacLane to NF},pdfauthor={Zuhair Al-Johar},
+ pdfsubject={A formalized relative consistency theorem for Quine's New Foundations},
+ pdfkeywords={New Foundations, bounded Separation, automorphism, Scott cardinal, Lean 4}}
+\renewcommand{\ttdefault}{lmtt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{shade}\small\scshape Boffa-MacLane to NF}
+\fancyhead[R]{\color{shade}\small Zuhair Al-Johar}
+\fancyfoot[L]{\small\color{shade}Draft for peer review}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrule}{}}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{1.05em}{.65em}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.55em}{}
+\titlespacing*{\subsection}{0pt}{.8em}{.32em}
+\renewcommand{\proofname}{Proof}
+\newtheoremstyle{result}{7pt}{6pt}{\itshape}{}{\bfseries\color{ink}}{.}{.48em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1.3pt}
+\setlist{leftmargin=1.8em,topsep=4pt,itemsep=3pt,parsep=0pt,partopsep=0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\NF}{\mathsf{NF}}
+\newcommand{\ML}{\mathsf{M}_{\rm R}}
+\newcommand{\BT}{\mathsf{B}}
+\newcommand{\Core}{\mathsf{C}}
+\newcommand{\Con}{\operatorname{Con}}
+
+\newcommand{\Pow}{\mathcal{P}_{M}}
+\newcommand{\Ext}[1]{[#1]}
+\newcommand{\Sc}{\operatorname{Sc}}
+\newcommand{\Stage}{\operatorname{Stage}}
+\newcommand{\Rk}{\operatorname{RankOf}}
+\newcommand{\op}{\operatorname{OP}}
+\newcommand{\pair}{\operatorname{Pair}}
+\newcommand{\Bij}{\operatorname{Bij}}
+\newcommand{\eps}{\mathrel{\varepsilon}}
+\newcommand{\D}{\Delta_{0}}
+\newcommand{\tp}{\operatorname{tp}}
+
+\newcommand{\nd}[2]{\langle #1,#2\rangle}
+\newcommand{\file}[1]{{\small\texttt{\detokenize{#1}}}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textnormal{doi}\,\texttt{#1}}}
+\newcommand{\affiliation}{University of Baghdad}
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\huge\bfseries\color{ink} Boffa-MacLane to NF\par}
+\vspace{7pt}
+{\large Zuhair Al-Johar\footnotemark\par}
+\end{center}
+\footnotetext{\affiliation}
+\vspace{3pt}
+\begingroup\small
+\noindent\textbf{Abstract.}\enspace
+We give a Lean~4 formalization of a reduction of the consistency problem for
+Quine's New Foundations to a theory of a membership automorphism. The
+source is Mac Lane set theory without Choice, with Rank and a specified
+shift of Scott cardinals. The shift supplies a coded bijection from the
+automorphic image of a set to its internal power set. We lift this bijection
+through successive power sets using only bounded Separation in the pure
+membership language. The resulting maps turn every stratified comprehension
+instance, with parameters, into one bounded separation problem. A finite
+tableau calculus and a quotient term model then give the syntactic
+consistency implication. The proof also identifies a smaller sufficient
+base for the model construction.
+\par\smallskip
+\noindent\textit{Keywords.} New Foundations, automorphisms, Scott cardinals, bounded Separation, Lean~4.
+\par\endgroup
+
+\section{The implication}\label{sec:intro}
+Quine's New Foundations~\cite{quine} permits the set of all sets. How can a
+structure with such a universal set be obtained from one in which Cantor's
+theorem holds? Boffa's answer uses two maps. One is an automorphism $j$
+of the source structure. The other is a bijection $f$ coded inside it. On
+the members of a suitable set $a$, put
+\[
+                  x\eps y \quad\Longleftrightarrow\quad x\in f(j(y)).
+\]
+The point of the composition is that $f$ goes from $j(a)$ to the power set
+of $a$, whereas the composite acts on the members of $a$. Only the former
+map needs an internal code.
+
+Write $\BT$ for the theory defined in Sections~\ref{sec:base}--\ref{sec:shift}.
+It asserts that one automorphism carries a Scott cardinal to the Scott
+cardinal of the power set of a representative. Write $\Con(T)$ for the
+absence of a finite tableau refutation from $T$, as defined in
+Section~\ref{sec:tableau}.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+Every model of $\BT$ yields a model of $\NF$. Moreover,
+\[
+                     \Con(\BT)\quad\Longrightarrow\quad\Con(\NF).
+\]
+If $\NF$ has a finite refutation, some finite subset of $\BT$ has a refutation.
+\end{theorem}
+
+\noindent
+The hypothesis concerns the entire extension $\BT$. Constructing a source
+model with the required shift is a separate existence problem. The proof allows source models whose membership relation is externally
+ill-founded.
+
+\subsection*{Relation to earlier work}
+Boffa formulated the automorphism reduction over ZF~\cite{boffa,boffa89}.
+Kaye~\cite[p.~308]{kaye} records the displayed membership relation, and
+Forster and Kaye~\cite{fk} sharpened Boffa's reduction in their study of
+power-set preserving end-extensions. The contribution here is a formal
+derivation for a fully specified weak base and Scott sentence, including
+the passage to finite proofs. The key restriction is that Separation
+may use individual sets as parameters but may never refer to the
+automorphism. Sections~\ref{sec:lift}--\ref{sec:translate} prove that
+this restriction is compatible with the full NF scheme.
+
+\newpage
+\section{The two membership theories}\label{sec:base}
+All structures have a nonempty set as domain and interpret equality as
+identity. In a source structure $(M,E)$ we write $x\in A$ for $x\,E\,A$
+and $\Ext{A}=\{x\in M:x\,E\,A\}$ for the external extension of $A$.
+For a carrier such as $M$ or $\Ext{A}$, membership has its ordinary
+external meaning.
+Thus $A\subseteq B$ means $\Ext{A}\subseteq\Ext{B}$. Extensionality
+makes an object unique once its extension is specified. In particular,
+\begin{equation}\label{eq:power}
+              \Ext{\Pow(A)}=\{x\in M:\Ext{x}\subseteq\Ext{A}\}.
+\end{equation}
+Only subsets represented by objects of $M$ occur on the right. An arbitrary
+external subset of $\Ext{A}$ need have no such representative.
+
+\subsection{The pure source}
+A formula is \emph{bounded} ($\D$) if built from membership, equality and
+falsity by Boolean operations and quantifiers $\forall x\in y$ and
+$\exists x\in y$, with the bound taken from the preceding context. A bound
+may be a parameter. Let $\Core$ consist of the following four groups of
+sentences in the language of membership.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Extensionality.} Objects with the same members are equal.
+\item \emph{Pairing.} For every $x,y$ there is an object with exactly $x,y$ as members.
+\item \emph{Power Set.} For every $A$ there is an object satisfying~\eqref{eq:power}.
+\item \emph{Bounded Separation.} For every pure $\D$ formula $\theta(x,\bar p)$,
+include the universal closure in $A,\bar p$ of
+\[
+       \exists b\,\forall x\,\bigl(x\in b\leftrightarrow
+                    (x\in A\land\theta(x,\bar p))\bigr).
+\]
+\end{enumerate}
+The base $\ML$ used here adds six groups to $\Core$. These are the existence
+of an empty set, Union, Infinity, Foundation, Transitive Containment and
+Rank. Union gives $\bigcup A$ with members precisely the members of members
+of $A$. Infinity gives a set containing $\varnothing$ and closed under
+$x\mapsto x\cup\{x\}$. Foundation gives, in each nonempty $A$, some
+$y\in A$ with no member in common with $A$. Transitive Containment gives
+for each $A$ a $t$ with $A\subseteq t$ and $\forall z\in t\,(z\subseteq t)$.
+Section~\ref{sec:rank} specifies Rank. This fixes our convention for Mac Lane
+set theory without Choice plus Rank. All ten groups are pure.
+
+\subsection{The target}
+The sole nonlogical symbol of $\NF$ is a binary relation $\eps$.
+A formula is \emph{stratified} if integers can be assigned to its variables
+so that $u=v$ requires $\tp(u)=\tp(v)$ and $u\eps v$ requires
+$\tp(v)=\tp(u)+1$. Bound variables are renamed apart. Each binder has
+its own type, and there is no upper bound on that type.
+Besides unrestricted Extensionality, $\NF$ has, for every such
+$\varphi(x,\bar p)$ and any finite tuple of parameters, the sentence
+\begin{equation}\label{eq:comp}
+  \forall\bar p\,\exists u\,\forall x\,
+       (x\eps u\leftrightarrow\varphi(x,\bar p)),
+\end{equation}
+where $u$ is fresh. In particular, $x=x$ gives a universal set, while
+$x\not\eps x$ cannot be stratified.
+
+The types are a condition on syntax. Two distinct parameter slots may be
+assigned different types even when they are given the same value. A single
+slot used more than once must have the same type throughout its scope.
+This distinction is important when we transport parameters in
+Section~\ref{sec:translate}.
+
+\newpage
+\section{Rank inside the source}\label{sec:rank}
+We use the subhierarchy formulation of Rank in Holmes~\cite[p.~577]{holmes},
+taking inclusion on the stages as the order. In this section sets, subsets
+and families are internal to $M$. In particular a quantifier over
+$A\subseteq H$ ranges over objects $A$ of $M$.
+
+A \emph{subhierarchy} is a set $H$ satisfying four conditions.
+\begin{enumerate}[label=(\roman*)]
+\item $\varnothing\in H$ and inclusion linearly orders the members of $H$.
+\item Every nonempty $A\subseteq H$ has an inclusion-least member.
+\item If $t$ immediately succeeds $s$ in $H$, then $t=\Pow(s)$.
+\item If $A\subseteq H$ has no greatest member, then $\bigcup A\in H$.
+\end{enumerate}
+Here $s\subsetneq t$ means $s\subseteq t$ and $t\not\subseteq s$.
+A \emph{stage} is a member of some subhierarchy. Rank is the single assertion
+\begin{equation}\label{eq:rank}
+         \forall x\,\exists r\,(\Stage(r)\land x\subseteq r).
+\end{equation}
+To speak of a \emph{least} stage we must compare stages coming from
+different witnesses to~\eqref{eq:rank}. We cannot simply apply bounded
+Separation to the class of all stages.
+
+\begin{lemma}[Comparison]\label{lem:compare}
+Of any two subhierarchies one is an initial segment of the other, possibly
+the whole of it.
+\end{lemma}
+\begin{proof}
+Write $H_{<r}=\{s\in H:s\subsetneq r\}$. Say that $H,K$ agree at $r$
+if $r\in H\cap K$ and $H_{<r}=K_{<r}$. This is bounded in $H,K,r$.
+Indeed, one tests inclusion by quantifying over members of a set and tests
+equality of predecessor families by two bounded inclusions.
+
+If each family has a point of disagreement, bounded Separation and (ii)
+give first such points $a$ in $H$ and $b$ in $K$. Take $x\in H_{<a}$.
+Agreement at $x$ puts $x$ in $K$. We cannot have $x=b$. If $b\subsetneq x$,
+agreement at $x$ puts $b$ in $H_{<a}$, so the families agree at $b$, again
+impossible. Hence $x\subsetneq b$. Interchanging $H,K$ gives
+$H_{<a}=K_{<b}=A$, an internal set by bounded Separation.
+
+If $A$ has greatest member $t$, both $a$ and $b$ immediately succeed $t$,
+so both equal $\Pow(t)$. Otherwise $u=\bigcup A$ belongs to both families
+by (iv), and $u\subseteq a,b$. If $u\subsetneq a$, then $u\in A$ and
+$u$ is greatest in $A$, a contradiction. Thus $u=a$ and similarly $u=b$.
+This also covers $A=\varnothing$. In both cases the families agree at
+$a=b$, a contradiction. One family therefore agrees with the other at
+every one of its members.
+\end{proof}
+
+\begin{corollary}\label{cor:least}
+Each $x$ has a unique least stage $\rho(x)$ containing it as a subset.
+\end{corollary}
+\begin{proof}
+Choose $H$ with $x\subseteq r\in H$. The boundedly defined family
+$\{s\in H:x\subseteq s\}$ has a least member $a$. By comparison any stage
+strictly below $a$ belongs to $H$, and all stages are comparable with $a$.
+Thus $a$ is globally least. Extensionality gives uniqueness.
+\end{proof}
+
+\lead{Why the argument is internal}
+The test for agreement quantifies only over the two given families and
+members of their stages. Even $A$ in the comparison proof can be formed by
+separating $s\subsetneq a$ inside $H$. A putative external descending
+sequence in $H$ need not be an object of $M$. The proof never takes the
+least point of such an external set. This is why the comparison argument
+also applies to the term model constructed in Section~\ref{sec:logic}.
+
+\newpage
+\section{The Boffa extension}\label{sec:shift}
+The notation $\rho$ abbreviates a pure formula. Explicitly,
+$\Rk(x,r)$ says that $r$ is a stage, $x\subseteq r$, and
+$r\subseteq s$ for every stage $s$ with $x\subseteq s$. Define
+\[
+ x\prec y \ \longleftrightarrow\
+ \exists r\,\exists s\,(\Rk(x,r)\land\Rk(y,s)\land r\subsetneq s).
+\]
+By Corollary~\ref{cor:least}, this is equivalent over $\ML$ to the
+existence of a stage $r$ with $x\subseteq r$ and $y\not\subseteq r$.
+In one direction take $r=\rho(x)$. In the other,
+$\rho(x)\subseteq r$ while $\rho(y)\not\subseteq r$, and comparison
+gives the strict inequality. This fixes the order used below.
+
+\subsection{Cardinals and codes}
+Write $\langle u,v\rangle_{\!K}=\{\{u\},\{u,v\}\}$.
+For objects $A,B,g$ let $\Bij(g,A,B)$ mean that
+\begin{align*}
+ &\forall u\in A\ \exists!v\in B\quad \langle u,v\rangle_{\!K}\in g,\\
+ &\forall v\in B\ \exists!u\in A\quad \langle u,v\rangle_{\!K}\in g .
+\end{align*}
+We read $g$ only on the indicated domain and codomain. Write
+$A\sim B$ if some such $g$ exists in $M$. Define the Scott predicate by
+\begin{equation}\label{eq:scott}
+\begin{split}
+ \Sc(\kappa,a)\ \longleftrightarrow\ &
+ (\exists z\ z\in\kappa)\ \land\\
+ &\forall x\,\bigl(x\in\kappa\leftrightarrow
+ (x\sim a\land\forall y\,(y\sim a\ \to\ \neg(y\prec x)))\bigr).
+\end{split}
+\end{equation}
+Thus $\kappa$ collects all representatives of least rank in the indicated
+equinumerosity class. Formula~\eqref{eq:scott} is a relation. We require
+the particular witnesses below and need no general collection theorem
+for Scott cardinals.
+
+\subsection{One automorphism}
+Extend the language by a unary function symbol $j$. The theory $\BT$
+consists of the pure sentences of $\ML$ together with three sentences.
+The first says $j$ is bijective. The second says
+$\forall x\,\forall y\,(j(x)\in j(y)\leftrightarrow x\in y)$.
+The third is
+\begin{equation}\label{eq:shift}
+ \exists\kappa\,a\,p\,\bigl(a\in\kappa\land\Sc(\kappa,a)
+       \land p=\Pow(a)\land\Sc(j(\kappa),p)\bigr).
+\end{equation}
+Here $p=\Pow(a)$ expands as in~\eqref{eq:power}. In particular
+$\BT$ does not extend Separation to formulas involving $j$.
+
+\begin{lemma}[The initial bijection]\label{lem:initial}
+In every model of $\BT$ there are $a,p,g$ with $p=\Pow(a)$ and
+$\Bij(g,j(a),p)$.
+\end{lemma}
+\begin{proof}
+Take the witnesses of~\eqref{eq:shift}. From $a\in\kappa$ we get
+$j(a)\in j(\kappa)$. Apply~\eqref{eq:scott} for $\Sc(j(\kappa),p)$
+at $x=j(a)$. Its equinumerosity conjunct gives $j(a)\sim p$.
+\end{proof}
+
+The use of $a\in\kappa$ fixes the representative on the left of the
+bijection. Rank minimality determines what the source sentence means.
+Only the equinumerosity of $j(a)$ and $p$ is needed from the final Scott
+clause in the subsequent construction. In particular, no choice of a
+representative from each of a family of cardinals is made.
+
+\newpage
+\section{Lifting a bijection by bounded Separation}\label{sec:lift}
+From now through Section~\ref{sec:translate}, assume only a model
+$(M,E)$ of $\Core$, a membership automorphism $j$, and $a,p,g$ as in
+Lemma~\ref{lem:initial}. In particular the argument no longer calls on
+Rank. All bounded definitions in this section are pure and may use
+finitely many parameters from $M$.
+
+\subsection{Reading an ordered pair}
+A bijection $h\colon\Ext{A}\to\Ext{B}$ has a \emph{bounded graph} if a
+$\D$ formula $R_h(u,v)$ defines its graph on all of $M^2$, so that
+$R_h(u,v)$ implies $u\in A$ and $v\in B$. Such a graph need not be
+presented as a set of pairs. To read a graph from a code, use
+\begin{align*}
+ \pair(c;u,v) &\ \longleftrightarrow\
+ u\in c\land v\in c\land\forall z\in c\,(z=u\lor z=v),\\
+ \op(c;u,v)&\ \longleftrightarrow\
+ \exists s\in c\,\exists t\in c\,\bigl(\pair(s;u,u)\land
+          \pair(t;u,v)\land\pair(c;s,t)\bigr).
+\end{align*}
+By Pairing and Extensionality, the latter holds exactly for
+$c=\langle u,v\rangle_{\!K}$, including $u=v$. Given $\Bij(g,A,B)$,
+the formula
+\[
+    u\in A\land v\in B\land\exists c\in g\,\op(c;u,v)
+\]
+therefore defines a bounded graph. In the initial case $A=j(a)$ is
+one fixed parameter value. No occurrence of the function symbol $j$
+is needed.
+
+\begin{lemma}[Power-set lift]\label{lem:lift}
+If $h\colon\Ext{A}\to\Ext{B}$ is a bijection with a bounded graph,
+there is a bijection $h^+\colon\Ext{\Pow(A)}\to\Ext{\Pow(B)}$ with a
+bounded graph such that for $u\in A$ and $x\in\Pow(A)$,
+\begin{equation}\label{eq:pres}
+                       h(u)\in h^+(x)\quad\longleftrightarrow\quad u\in x.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For fixed $x$ use bounded Separation in $B$ to form the unique $y$ with
+\[
+           z\in y\quad\longleftrightarrow\quad
+                z\in B\land\exists u\in x\,R_h(u,z).
+\]
+Then $y\in\Pow(B)$. Put $h^+(x)=y$. Injectivity of $h$ gives
+\eqref{eq:pres}. Reversing $R_h$ gives a bounded graph for $h^{-1}$.
+Apply the same construction to it. Equation~\eqref{eq:pres} twice shows
+that $(h^{-1})^+(h^+(x))$ and $x$ agree on every member of $A$. Neither
+has members outside $A$, so they are equal. The other composite is
+the identity by the same argument on $B$.
+
+For iteration we need a formula for the new graph. With
+$P=\Pow(A)$ and $Q=\Pow(B)$ as parameters, it is
+\begin{equation}\label{eq:graph}
+ x\in P\land y\in Q\land
+    \forall z\in B\,\bigl(z\in y\leftrightarrow\exists u\in x\,R_h(u,z)\bigr).
+\end{equation}
+The guard $y\in Q$ excludes stray members outside $B$. Every new
+quantifier is bounded, as required.
+\end{proof}
+
+The lemma makes two distinct assertions. Separating in $B$ produces
+each image set individually. Formula~\eqref{eq:graph} then gives a
+uniform description of all input-output pairs for the next lift.
+No instance of Replacement is needed to gather the image sets or the
+pairs into a new object.
+
+\newpage
+\section{Coherent maps and the new membership}\label{sec:maps}
+Form an external sequence of objects and their carriers by
+\[
+ B_0=a,\qquad B_{n+1}=\Pow(B_n),\qquad D_n=\Ext{B_n}\qquad(n\in\mathbb N).
+\]
+Thus $B_1=p$. Each step uses Power Set in $M$. The recursion is in the
+metatheory. We neither collect all the $B_n$ in an object of $M$ nor
+assume that their extensions are disjoint.
+
+\subsection{Where the automorphism enters}
+For each $n$ the restriction $J_n$ of $j$ maps $D_n$ bijectively onto
+$\Ext{j(B_n)}$. Also
+\begin{equation}\label{eq:auto}
+                    j(B_{n+1})=\Pow(j(B_n)).
+\end{equation}
+Indeed every $z\in M$ is $j(x)$ for some $x$. Pulling potential members
+of $j(x)$ back along $j$ shows that $j(x)\subseteq j(B_n)$ exactly when
+$x\subseteq B_n$. This in turn says $x\in B_{n+1}$, equivalently
+$j(x)\in j(B_{n+1})$. Apply Extensionality.
+
+Let $L_0\colon\Ext{j(B_0)}\to D_1$ be the bijection read from $g$.
+By Lemma~\ref{lem:lift} and~\eqref{eq:auto} we can iterate the lift.
+At each level we have
+\[
+  L_n\colon\Ext{j(B_n)}\longrightarrow D_{n+1},
+  \qquad L_{n+1}=L_n^+,\qquad S_n=L_n\circ J_n.
+\]
+In particular $S_n\colon D_n\to D_{n+1}$ is bijective. For $x\in D_n$
+and $y\in D_{n+1}$ the adjacent maps are coherent, since
+\begin{equation}\label{eq:coh}
+ \begin{aligned}
+ S_n(x)\in S_{n+1}(y)
+     &\ \longleftrightarrow\ L_n(j(x))\in L_n^+(j(y))\\
+     &\ \longleftrightarrow\ j(x)\in j(y)
+      \ \longleftrightarrow\ x\in y .
+ \end{aligned}
+\end{equation}
+The middle equivalence is precisely~\eqref{eq:pres}. We lifted $L_n$
+before composing with $J_n$, so the next use of Separation still has a pure
+bounded formula.
+
+\subsection{Collapse to a single carrier}
+Let $D=D_0$ and define $x\eps y$ on $D$ by $x\in S_0(y)$.
+Since $B_0\subseteq B_0$, we have $B_0\in B_1$. Consequently
+$S_0^{-1}(B_0)$ belongs to $D$ and is a universal set for $\eps$.
+In particular $D$ is nonempty.
+
+If $y,z\in D$ have the same $\eps$-members, $S_0(y)$ and $S_0(z)$
+have the same members in $D$. These objects belong to $D_1$, so they have
+no other members. Extensionality in $M$ and injectivity of $S_0$ give $y=z$.
+
+Define $W_0=\operatorname{id}_D$ and $W_{n+1}=S_n\circ W_n$.
+Each $W_n\colon D\to D_n$ is a bijection. Induction using~\eqref{eq:coh},
+with the definition of $\eps$ as the base case, yields
+\begin{equation}\label{eq:walk}
+   W_n(x)\in W_{n+1}(y)\quad\longleftrightarrow\quad x\eps y
+                  \qquad(x,y\in D).
+\end{equation}
+It is this identity that permits the same variable assignment to be
+read at every finite displacement of its types.
+
+\lead{Cantor's diagonal}
+The composite $S_0$ cannot have a pure bounded graph $R$. Otherwise
+separate in $a$ using $\exists y\in p\,(R(x,y)\land x\notin y)$.
+The resulting $d$ belongs to $p$, so $d=S_0(u)$ for some $u\in D$.
+Then $u\in d$ exactly when $u\notin d$. This explains why the order
+of lifting and composition matters.
+
+\newpage
+\section{Stratified comprehension}\label{sec:translate}
+Fix a stratification of a finite formula, including a type for each binder.
+Add a common integer $b$ large enough that all resulting levels
+$k_v=\tp(v)+b$ are nonnegative. One can take the maximum of zero and
+the negatives of all the types used. This preserves equality of types and
+every difference of one. The choice must cover bound as well as free
+variables, even when a bound variable occurs only in one subformula.
+
+\begin{lemma}[Translation]\label{lem:translate}
+For each such $\varphi(v_1,\ldots,v_m)$ there is a pure bounded formula
+$\varphi^*$ with stage parameters such that for every $d_1,\ldots,d_m\in D$,
+\begin{equation}\label{eq:truth}
+ (D,\varepsilon)\models\varphi(\bar d)
+ \ \longleftrightarrow\
+ (M,E)\models\varphi^*\bigl(W_{k_{v_1}}(d_1),\ldots,W_{k_{v_m}}(d_m)\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Translate equality to equality and $\eps$ to source membership. For
+equality the two variables have the same level, so injectivity of the
+same $W_k$ proves the equivalence. Membership is~\eqref{eq:walk}, since
+the levels are adjacent. Falsity and implication commute with translation.
+Translate a universal quantifier by
+\[
+               (\forall v\,\psi)^*=\forall v\in B_{k_v}\,\psi^*.
+\]
+Every value for $v$ on the right has the form $W_{k_v}(d)$ for some $d\in D$,
+so the left side implies the right by the induction hypothesis. Conversely
+substitute $W_{k_v}(d)$ for arbitrary $d\in D$. This proves~\eqref{eq:truth}
+and proves boundedness in the same induction.
+\end{proof}
+
+\begin{proposition}[Uniform model transfer]\label{thm:uniform}
+Any model of $\Core$ with a membership automorphism and the internal
+bijection of Lemma~\ref{lem:initial} yields a model of $\NF$.
+\end{proposition}
+\begin{proof}
+It remains to prove~\eqref{eq:comp}. Fix $\bar p\in D^m$, write $k=k_x$,
+and set $q_i=W_{k_{p_i}}(p_i)$, taking $k_{p_i}$ from the corresponding
+parameter slot. Separate in $B_k$ to obtain $s$ with
+\[
+        z\in s\quad\longleftrightarrow\quad z\in B_k\land\varphi^*(z,\bar q).
+\]
+This is a legal instance. Only finitely many objects occur as parameters,
+and after renaming binders each parameter name can be replaced by a fresh
+free variable. Neither $j$ nor a map $W_i$ occurs in the formula.
+
+Since $s\subseteq B_k$, we have $s\in B_{k+1}$. Take $u=W_{k+1}^{-1}(s)$.
+For every $x\in D$, equations~\eqref{eq:walk} and~\eqref{eq:truth} give
+\[
+ x\eps u\ \longleftrightarrow\ W_k(x)\in s
+ \ \longleftrightarrow\ \varphi^*(W_k(x),\bar q)
+ \ \longleftrightarrow\ \varphi(x,\bar p).
+\]
+This proves comprehension. Section~\ref{sec:maps} gave Extensionality.
+\end{proof}
+
+\lead{Example}
+For $\varphi(x,p)\equiv\forall z\,(z\eps x\to z\eps p)$ take types
+$0,0,-1$ for $x,p,z$ respectively and shift by one. Separate in $B_1$
+using $\forall Z\in B_0\,(Z\in X\to Z\in W_1(p))$, where $W_1(p)$
+denotes a fixed parameter. The resulting $s\in B_2$ gives the power set
+of $p$ in the new model as $W_2^{-1}(s)$. A larger common shift would
+return the same object by Extensionality in the new model.
+
+
+\newpage
+\section{Finite refutations}\label{sec:tableau}
+To state the consistency claim without a semantic premise, we describe
+the proof relation used in the formalization. The presentation works for
+any finitary first-order language with equality. We use $\bot,\to,\forall$
+as the logical primitives. The calculus is classical and permits cut.
+
+\subsection{Signed assertions}
+Use a countable supply of parameters $c_0,c_1,\ldots$ disjoint from the
+theory language. Ground terms are formed from these and the function
+symbols. A node is a ground equation, a ground relation atom, or an
+expression $\nd{\varphi}{w}$, where $\varphi$ has $n$ context slots and
+$w$ is an $n$-tuple of ground terms. Under a quantifier the new slot is
+last. Write $wt$ for the tuple obtained by appending $t$ to $w$, and
+$\alpha[w]$ for the ground atom obtained by substitution in an atomic
+formula $\alpha$. A branch is a finite list of signed nodes. Sign $+$
+asserts truth and sign $-$ asserts falsity.
+
+For a theory $T$, the following table gives the forbidden patterns.
+Each row lists signed nodes that together close a branch. In the two
+congruence rows $U$ abbreviates all the signs $+(u_i=v_i)$ for the
+coordinates of two tuples of the same arity. In the atomic row $s$ is
+either sign and $\bar s$ its opposite. That row covers equality and
+relation atoms separately.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.15}
+\noindent\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Case}&\textbf{Forbidden pattern}\\
+\midrule
+Theory & $-\nd{\sigma}{()}\quad(\sigma\in T)$\\
+Reflexivity & $-(t=t)$\\
+Symmetry & $+(t=u),\ -(u=t)$\\
+Transitivity & $+(t=u),\ +(u=v),\ -(t=v)$\\
+Function & $U,\ -(f(\bar u)=f(\bar v))$\\
+Relation & $U,\ +R(\bar u),\ -R(\bar v)$\\
+Falsity & $+\nd{\bot}{w}$\\
+Atomic substitution & $s\nd{\alpha}{w},\ \bar s\,(\alpha[w])$\\
+True implication & $+\nd{\varphi\to\psi}{w},\ +\nd{\varphi}{w},\ -\nd{\psi}{w}$\\
+False implication & $-\nd{\varphi\to\psi}{w},\ -\nd{\varphi}{w}$\\
+False implication & $-\nd{\varphi\to\psi}{w},\ +\nd{\psi}{w}$\\
+Universal instance & $+\nd{\forall v\,\varphi}{w},\ -\nd{\varphi}{wt}\quad(t\text{ any ground term})$\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subsection{The four rules}
+A refutation of $\Gamma$ is a finite tree obtained by the following rules.
+\begin{enumerate}[label=\arabic*.]
+\item Close if every signed node of a forbidden pattern occurs, in any order.
+\item Close if both signs of any one node occur.
+\item Close if both extensions $\Gamma,+A$ and $\Gamma,-A$ close, for any node $A$.
+\item If $-\nd{\forall v\,\varphi}{w}$ occurs, close if
+$\Gamma,-\nd{\varphi}{wc_i}$ closes, where $c_i$ is fresh for every
+node of $\Gamma$, including unused entries of its tuples.
+\end{enumerate}
+Write $\Con(T)$ if the empty branch has no such tree. For example,
+if $\bot\in T$, cut on $\nd{\bot}{()}$. Its positive branch closes by
+falsity and its negative branch by the theory rule.
+
+\newpage
+\section{From finite proofs to models and back}\label{sec:logic}
+\begin{lemma}[Soundness and finite support]\label{lem:sound}
+If $T$ has a model, then $\Con(T)$. Each refutation uses only finitely
+many sentences of $T$ and remains a refutation in any theory containing
+those sentences.
+\end{lemma}
+\begin{proof}
+Assign parameters values in a model of $T$. Evaluate a formula node using
+the values of its tuple. Induction on terms shows that substitution and
+evaluation commute. Thus none of the forbidden patterns can be true with
+the indicated signs. Opposite signs are impossible. At a cut, a valuation
+fitting the parent fits one child. For a false universal, change the value
+of the fresh parameter to a counterexample. The other assertions are
+unaffected because the parameter occurs in none of their terms. Induction
+on a tree now excludes a fitting valuation at its root. The empty branch
+always admits one in a nonempty model.
+
+For support, a theory leaf needs the singleton $\{\sigma\}$ and every
+other leaf needs the empty set. Take the union of the two supports at a
+cut and keep the support of the child at a witness step.
+\end{proof}
+
+\begin{lemma}[Completeness for countable signatures]\label{lem:complete}
+If the signature is countable and $\Con(T)$ holds, $T$ has a nonempty
+countable model.
+\end{lemma}
+\begin{proof}
+We give the witnessed term-model argument in the spirit of
+Henkin~\cite{henkin}. All nodes form a countable set because terms and formulas are finite
+and the context tuples have finite length. Enumerate them. Starting with
+the empty branch,
+build an increasing sequence of unrefutable finite branches. For the next
+node $A$, add $+A$ if the result is unrefutable. Otherwise add $-A$,
+which is possible by cut. If this signs a universal negatively, immediately
+add a negative instance with a fresh parameter. The witness rule guarantees
+that the extension remains unrefutable. These are classical choices.
+
+Every finite part of the union occurs at a single stage, by taking the
+maximum of finitely many indices. Hence the union contains exactly one sign
+for each node, avoids all forbidden patterns, and witnesses every negative
+universal. Put $t\equiv u$ when $+(t=u)$ occurs. The equality patterns
+make this an equivalence relation. Form the quotient of the ground terms
+by $\equiv$. It contains $[c_0]_{\equiv}$ and is countable. Interpret functions
+by term formation on classes and relations by the positive signs of their
+ground atoms. The congruence patterns make both interpretations independent
+of representatives.
+
+For every $\varphi,w$, the quotient satisfies $\varphi$ at the classes
+of $w$ exactly when $+\nd{\varphi}{w}$ occurs. For atoms use substitution
+and induction on terms. Falsity and implication follow from their patterns
+and totality of signs. For a positive universal, every ground instance is
+positive and every class has a term representative. A negative universal
+has a negative witness, which gives a counterexample by induction.
+This proves the assertion by formula induction. The theory pattern forces
+$+\nd{\sigma}{()}$ for every $\sigma\in T$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:initial} and Proposition~\ref{thm:uniform} give the model
+transfer. The source has one unary function and one binary relation, so
+Lemma~\ref{lem:complete} gives a source model from $\Con(\BT)$. Transfer
+it and apply Lemma~\ref{lem:sound} to obtain $\Con(\NF)$. By classical
+contraposition, a refutation of $\NF$ entails a refutation of $\BT$.
+Finite support gives the asserted finite subset.
+\end{proof}
+
+The target language is countable as well, so $\Con(\BT)$ also yields
+a countable model of $\NF$. The assertion about refutations is a classical
+existence result. It supplies no algorithm transforming a given proof
+tree and makes no claim about formalizability in a weak arithmetic.
+
+
+\newpage
+\section{What the formal verification checks}\label{sec:lean}
+The development uses Lean~4.36.0~\cite{lean} with Mathlib
+v4.36.0~\cite{mathlib}. The entry point is \file{BoffaMacLane.lean}.
+In the namespace \file{StrictHomogeneity}, the main theorem has the type
+\begin{center}
+\begin{minipage}{.95\linewidth}
+\small\ttfamily
+MacLane.conNF\_of\_conBoffaMacLane \char58\\
+\hspace*{1em}Ground.Consistent MacLane.boffa $\;\to\;$ Ground.Consistent WeakBoffa.NFTheory
+\end{minipage}
+\end{center}
+\noindent
+The companion theorem \file{MacLane.no_refutation_transfer} expresses
+both consistency predicates directly as the absence of a refutation
+of the empty branch. The concrete theorem has just the one source
+consistency hypothesis. The model construction, comparison formula
+and proof of completeness are supplied by the development.
+
+\subsection{Matching the mathematics to the declarations}
+The source expressions use finite variable contexts, then compile to
+Mathlib first-order sentences. The target compilation has only a membership
+predicate. In Mathlib's name \file{BoundedFormula}, the bound concerns
+the variable context. The syntactic predicate \file{BoundedBoffa.Delta0}
+separately restricts set-theoretic quantifiers.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.22}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Proof step}&\textbf{Where to check it}\\
+\midrule
+Base and source meaning & \file{MacLane.lean} proves \file{eval_base}, \file{eval_cmp},
+\file{cardinal_iff} and \file{boffa_iff}. The last equivalence uses one
+structure and one automorphism.\\
+Least stages & \file{RankExistence.lean} proves \file{compare_hierarchies},
+\file{rank_exists_unique} and \file{cmp_iff_separating_stage}.\\
+Bounded lifting & \file{StrictHomogeneity/BoundedBoffa.lean} contains
+\file{codedToInternal}, \file{powerLift} and \file{powerLift_mem}.\\
+Collapse and formulas & In the same file, \file{ascending},
+\file{Ascending.walk_mem}, \file{Ascending.predication} and
+\file{Ascending.comprehension} prove the transfer.\\
+Exact NF scheme & \file{SemanticTests.exact_target} in \file{TransferTests.lean}
+characterizes models of the target theory in both directions.\\
+Finite proof relation & \file{Tableau.lean}, \file{Ground.lean} and \file{Clauses.lean}
+define the trees, nodes and forbidden patterns.\\
+Model existence & \file{Realization.lean}, \file{TermModel.lean} and
+\file{Completeness.lean} prove soundness, the truth lemma,
+completeness and finite support.\\
+Concrete implication & \file{Consistency.lean} combines these results.
+\file{Audits.lean} collects the seven audit statements.\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subsection{Scope of the result}
+Proposition~\ref{thm:uniform} explains why the Lean development also proves
+a transfer for any pure theory containing $\Core$, with any two-variable
+formula in place of $\prec$ in the shift. This generalization does not make
+every comparison meaningful. For example, if the comparison holds
+on the diagonal, any member of a putative Scott cardinal violates its own
+minimality clause. The concrete comparison in Section~\ref{sec:shift}
+has the independently verified least-stage interpretation.
+
+\newpage
+\section{Reproducibility and attribution}\label{sec:evidence}
+A fresh extraction of the archived Lean source compiled all 42 modules at
+trust level zero using cached dependencies at the pinned revisions. All
+17 reference statements were kept fixed. The five fresh proof exports were
+byte-for-byte identical to the corresponding archived exports.
+
+The replay covered 58 selected theorems and, separately, all 1,977 safe
+project declarations. The checks comprised Lake's statement comparator,
+the paranoid Lean checker, con-leche and con-ron in verified mode, and
+strict NanoDa together with Lean4Lean. The comparator rejected a control
+in which the main statement was replaced by \file{True}.
+Strict NanoDa rejected the proof when all axioms were disallowed. The dependency traversal
+found only \file{propext}, \file{Classical.choice} and \file{Quot.sound}.
+Classical choice here belongs to the metatheory.
+
+The reference and solution share definitions. Kernel replay
+checks the formal proof, while the identification of those definitions
+with the intended mathematics remains a question for referees.
+The verification record is in \file{evidence/REPORT.md}. To replay the
+exports from the repository directory use \file{bash verify.sh replay}.
+For a new build and export use \file{bash verify.sh rebuild} after
+installing the dependencies described in the repository README.
+
+\subsection*{Declaration of AI assistance}
+\noindent\textit{Statement by ChatGPT (OpenAI).}
+I worked from the Lean repository supplied by Zuhair Al-Johar, which
+already contained the model transfer by bounded Separation. I adapted the
+project to Lean 4.36, developed the explicit Mac Lane and Rank
+specialization and the finite-tableau consistency argument, and prepared
+the tests and verification scripts. I ran the build, the proof replays
+and the separate rebuild from the archive. I drafted this manuscript and
+checked its correspondence with the formal sources. The rebuild was a
+separate computational run within the same AI-assisted workflow. It
+does not constitute external mathematical peer review.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\raggedright\setlength{\itemsep}{2.3pt}\setlength{\parskip}{0pt}
+\bibitem{boffa} M.~Boffa, ZFJ and the consistency problem for NF,
+\emph{Jahrbuch der Kurt-G\"odel-Gesellschaft} (1988), 102--106.
+\bibitem{boffa89} M.~Boffa, ZFJ, in \emph{Mengenlehre}, Mathematisches
+Forschungsinstitut Oberwolfach, Tagungsbericht 4/1989,
+\href{https://oda.mfo.de/bitstream/handle/mfo/729/full-text.pdf?isAllowed=y&sequence=1\#page=3}{p.~3}.
+\bibitem{lean} L.~de Moura and S.~Ullrich, The Lean 4 theorem prover and
+programming language, \emph{Automated Deduction -- CADE 28}, LNCS
+12699 (2021), 625--635. \doi{10.1007/978-3-030-79876-5\_37}.
+\bibitem{fk} T.~E.~Forster and R.~Kaye, End-extensions preserving power set,
+\emph{J. Symbolic Logic} \textbf{56} (1991), 323--328. \doi{10.2307/2274922}.
+\bibitem{henkin} L.~Henkin, The completeness of the first-order functional
+calculus, \emph{J. Symbolic Logic} \textbf{14} (1949), 159--166.
+\doi{10.2307/2267044}.
+\bibitem{holmes} M.~Randall Holmes, The usual model construction for NFU
+preserves information, \emph{Notre Dame J. Formal Logic} \textbf{53}
+(2012), 571--580. \doi{10.1215/00294527-1722764}.
+\bibitem{kaye} R.~Kaye, Review of T.~E.~Forster, \emph{Set Theory with a Universal
+Set: Exploring an Untyped Universe}, \emph{Notre Dame J. Formal Logic}
+\textbf{34} (1993), 302--309. \doi{10.1305/ndjfl/1093634660}.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library,
+\emph{Proc. CPP 2020}, 367--381. \doi{10.1145/3372885.3373824}.
+\bibitem{quine} W.~V.~Quine, New foundations for mathematical logic,
+\emph{Amer. Math. Monthly} \textbf{44} (1937), 70--80. \doi{10.2307/2300564}.
+\end{thebibliography}
+\endgroup
+\end{document}
