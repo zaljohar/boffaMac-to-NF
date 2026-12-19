@@ -1,0 +1,3 @@
++ lake comparator --challenge-from-export=Challenge.ndjson --solution-from-export=Control.ndjson
+error: Challenge and solution theorem statement do not match: 'Frozen.concrete'
+exit 1

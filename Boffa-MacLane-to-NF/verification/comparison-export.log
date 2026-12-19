@@ -1,0 +1,11 @@
+Challenge.lean:58:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+3a6ec92277a8f7f0d81fba1e52ec1ad8f072c53c6dbb604f2709f4e0dbbfc026  Challenge.ndjson
+d913a771d45654207d8f27dbae0ff84a4b33af974f36662fb2abc7563e897ddd  Solution.ndjson
+e6ebc499192db178b8655f76b81f15d83cc1aa7e10efd3708174c357f5a8355f  Control.ndjson

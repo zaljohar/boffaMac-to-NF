@@ -1,0 +1,23 @@
+--- a/StrictHomogeneity/CoherentTagged.lean
++++ b/StrictHomogeneity/CoherentTagged.lean
+@@ -173,10 +173,6 @@
+ @[simp] theorem eval_successorAx [L.Structure M] (i : ℕ) :
+     M ⊨ successorAx i ↔ Successor (rel M) (label M (i+1)) (label M i) := by
+   simp [sentence_eval, successorAx, BoundedFormula.realize_iff, BoundedFormula.Realize, Successor, Fin.snoc]
+-  classical
+-  apply forall_congr'
+-  intro z
+-  tauto
+ @[simp] theorem eval_distinctAx [L.Structure M] (i j : ℕ) :
+     M ⊨ distinctAx i j ↔ label M i ≠ label M j := by
+   simp [sentence_eval, distinctAx, BoundedFormula.Realize]
+@@ -209,7 +205,8 @@
+     letI := finiteStructure C hp hu zero N
+     change M ⊨ compile _
+     rw [sentence_eval, eval_compile]
+-    simpa [rel,payload,finiteStructure,struct] using hS _ h
++    rw [Fml.eval_embed]
++    exact hS _ h
+   | tower i =>
+     refine ⟨i+1, fun N hN => ?_⟩
+     letI := finiteStructure C hp hu zero N

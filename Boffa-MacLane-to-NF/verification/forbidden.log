@@ -1,0 +1,5 @@
++ nanoda_bin forbidden.json
+Error: export file declares unpermitted axiom "propext"
+
+run with `-h` or `--help` for help
+exit 1
