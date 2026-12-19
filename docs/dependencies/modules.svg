@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1150" viewBox="0 0 1500 1150" role="img" aria-labelledby="title desc">
+<title id="title">Boffa-MacLane to NF · Lean module imports</title><desc id="desc">All direct imports inside the 42-module project. The arrows point to the importing module.</desc>
+<defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#526e80"/></marker></defs>
+<rect x="0" y="0" width="1500" height="1150" rx="14" fill="#f7f9fb" stroke="none" stroke-width="1.4"/>
+<text x="36" y="51" font-family="Arial, Liberation Sans, sans-serif" font-size="33" font-weight="700" text-anchor="start" fill="#14344b">Lean module imports</text>
+<text x="1464" y="49" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#456478">42 modules   /   45 direct imports</text>
+<text x="36" y="86" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#415e72">Arrows point to the importing module. External libraries are omitted.</text>
+<rect x="36" y="109" width="24" height="22" rx="5" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="72" y="127" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#075c51">Supplies a declaration used by the main result</text>
+<rect x="610" y="109" width="24" height="22" rx="5" fill="#ffffff" stroke="#a9bece" stroke-width="1.4"/>
+<text x="646" y="127" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#415e72">Other project modules</text>
+<rect x="1005" y="109" width="24" height="22" rx="5" fill="#103d52" stroke="none" stroke-width="1.4"/>
+<text x="1041" y="127" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#103d52">Defines the main theorem</text>
+<text x="36" y="177" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#426177">SET THEORY    /    StrictHomogeneity.*</text>
+<text x="36" y="683" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#426177">FINITE TABLEAUX</text>
+<text x="744" y="683" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#426177">SPECIALIZATION AND AUDITS</text>
+<path d="M800 951 V966 H986 V992" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M1350 951 V966 H1114 V992" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M1454 729 H1480 V1020 H1156" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M1050 1046 V1077" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M536 755 V768 H206 V798" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M150 755 V798" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M150 852 V875 H361 V897" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M700 852 V875 H489 V897" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M425 852 V897" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M998 755 V865 H800 V897" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M529 925 H694" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M1350 618 V634 H1050 V701" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M1102 755 V855 H1285 V897" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M600 755 V781 H425 V798" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M1214 592 H1244" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M1246 316 H1216" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M1006 316 H976" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M526 316 H496" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M974 592 H1004" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M974 408 H1004" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M766 500 H736" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M494 408 H524" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M254 408 H284" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M150 342 V380" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M1214 224 H1244" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M494 592 H524" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M254 592 H284" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M150 526 V564" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M734 224 H764" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M1006 500 H976" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M1350 434 V472" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M734 408 H764" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M1214 408 H1244" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M286 316 H256" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M286 500 H256" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M526 500 H496" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M974 224 H1004" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M494 224 H524" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M1350 250 V288" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M766 316 H736" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M254 224 H284" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M734 592 H764" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M1246 500 H1216" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M664 755 V775 H700 V798" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<path d="M1350 618 V701" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<rect x="46" y="198" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="150" y="230" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">Syntax</text>
+<rect x="286" y="198" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="390" y="230" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">Typing</text>
+<rect x="526" y="198" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="630" y="230" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">Tower</text>
+<rect x="766" y="198" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="870" y="230" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">FirstOrder</text>
+<rect x="1006" y="198" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="1110" y="230" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">Theory</text>
+<rect x="1246" y="198" width="208" height="52" rx="8" fill="#ffffff" stroke="#a9bece" stroke-width="1.4"/>
+<text x="1350" y="230" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#415e72">Equivalence</text>
+<rect x="1246" y="290" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="1350" y="322" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">TowerConsistency</text>
+<rect x="1006" y="290" width="208" height="52" rx="8" fill="#ffffff" stroke="#a9bece" stroke-width="1.4"/>
+<text x="1110" y="322" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#415e72">BoffaFinite</text>
+<rect x="766" y="290" width="208" height="52" rx="8" fill="#ffffff" stroke="#a9bece" stroke-width="1.4"/>
+<text x="870" y="322" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#415e72">BoffaPermutations</text>
+<rect x="526" y="290" width="208" height="52" rx="8" fill="#ffffff" stroke="#a9bece" stroke-width="1.4"/>
+<text x="630" y="322" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#415e72">TypedAmbiguity</text>
+<rect x="286" y="290" width="208" height="52" rx="8" fill="#ffffff" stroke="#a9bece" stroke-width="1.4"/>
+<text x="390" y="322" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#415e72">BoffaSeed</text>
+<rect x="46" y="290" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="150" y="322" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">SeparationBridge</text>
+<rect x="46" y="382" width="208" height="52" rx="8" fill="#ffffff" stroke="#a9bece" stroke-width="1.4"/>
+<text x="150" y="414" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#415e72">Endpoints</text>
+<rect x="286" y="382" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="390" y="414" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">DefinableMaps</text>
+<rect x="526" y="382" width="208" height="52" rx="8" fill="#ffffff" stroke="#a9bece" stroke-width="1.4"/>
+<text x="630" y="414" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#415e72">DefinableBijections</text>
+<rect x="766" y="382" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="870" y="414" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">Recoding</text>
+<rect x="1006" y="382" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="1110" y="414" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">CardinalTransport</text>
+<rect x="1246" y="382" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="1350" y="414" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">ScottBridge</text>
+<rect x="1246" y="474" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="1350" y="506" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">PureReplacement</text>
+<rect x="1006" y="474" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="1110" y="506" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">ZFSource</text>
+<rect x="766" y="474" width="208" height="52" rx="8" fill="#ffffff" stroke="#a9bece" stroke-width="1.4"/>
+<text x="870" y="506" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#415e72">Main</text>
+<rect x="526" y="474" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="630" y="506" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">CoherentTagged</text>
+<rect x="286" y="474" width="208" height="52" rx="8" fill="#ffffff" stroke="#a9bece" stroke-width="1.4"/>
+<text x="390" y="506" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#415e72">TaggedPredication</text>
+<rect x="46" y="474" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="150" y="506" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">SingleFEndpoint</text>
+<rect x="46" y="566" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="150" y="598" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">ExactZF</text>
+<rect x="286" y="566" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="390" y="598" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">ExactCTIPH</text>
+<rect x="526" y="566" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="630" y="598" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">ExactBoffa</text>
+<rect x="766" y="566" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="870" y="598" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">WeakBoffa</text>
+<rect x="1006" y="566" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="1110" y="598" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">BoundedBoffa</text>
+<rect x="1246" y="566" width="208" height="52" rx="8" fill="#ffffff" stroke="#a9bece" stroke-width="1.4"/>
+<text x="1350" y="598" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#415e72">StrictHomogeneity</text>
+<rect x="46" y="703" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="150" y="735" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">Tableau</text>
+<rect x="496" y="703" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="600" y="735" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">Ground</text>
+<rect x="46" y="800" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="150" y="832" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">Clauses</text>
+<rect x="321" y="800" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="425" y="832" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">Realization</text>
+<rect x="596" y="800" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="700" y="832" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">TermModel</text>
+<rect x="946" y="703" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="1050" y="735" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">MacLane</text>
+<rect x="1246" y="703" width="208" height="52" rx="8" fill="#ffffff" stroke="#a9bece" stroke-width="1.4"/>
+<text x="1350" y="735" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#415e72">TransferTests</text>
+<rect x="1246" y="899" width="208" height="52" rx="8" fill="#ffffff" stroke="#a9bece" stroke-width="1.4"/>
+<text x="1350" y="931" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#415e72">RankExistence</text>
+<rect x="321" y="899" width="208" height="52" rx="8" fill="#d6f3ec" stroke="#53a797" stroke-width="1.4"/>
+<text x="425" y="931" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#075c51">Completeness</text>
+<rect x="696" y="899" width="208" height="52" rx="8" fill="#103d52" stroke="#103d52" stroke-width="1.4"/>
+<text x="800" y="931" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#ffffff">Consistency</text>
+<rect x="946" y="994" width="208" height="52" rx="8" fill="#ffffff" stroke="#a9bece" stroke-width="1.4"/>
+<text x="1050" y="1026" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#415e72">Audits</text>
+<rect x="946" y="1079" width="208" height="52" rx="8" fill="#ffffff" stroke="#a9bece" stroke-width="1.4"/>
+<text x="1050" y="1111" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#415e72">BoffaMacLane</text>
+<text x="36" y="1061" font-family="Arial, Liberation Sans, sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#14344b">Boffa-MacLane to NF</text>
+<text x="36" y="1094" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#415e72">A module can import code that the final proof never uses.</text>
+<text x="36" y="1120" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#415e72">The proof and its type use declarations from 28 modules, including Consistency.</text>
+</svg>

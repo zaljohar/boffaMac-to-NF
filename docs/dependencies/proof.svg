@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="570" viewBox="0 0 1120 570" role="img" aria-labelledby="title desc">
+<title id="title">Boffa-MacLane to NF · Proof dependencies</title><desc id="desc">Four direct theorem inputs to the relative consistency proof, with selected supporting results.</desc>
+<defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#526e80"/></marker></defs>
+<rect x="0" y="0" width="1120" height="570" rx="14" fill="#f7f9fb" stroke="none" stroke-width="1.4"/>
+<text x="28" y="43" font-family="Arial, Liberation Sans, sans-serif" font-size="28" font-weight="700" text-anchor="start" fill="#14344b">Proof dependencies</text>
+<text x="1092" y="41" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="end" fill="#486376">Boffa-MacLane to NF   /   Lean 4.36</text>
+<text x="28" y="74" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#435e71">Selected prerequisites point to the theorems that use them.</text>
+<text x="155" y="115" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#5b458a">SOURCE LANGUAGE</text>
+<rect x="29" y="132" width="252" height="188" rx="10" fill="#ffffff" stroke="#c5d3dd" stroke-width="1.4"/>
+<text x="155" y="163" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#14344b">Membership and shift</text>
+<text x="155" y="190" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#375469">The two nonlogical symbols</text>
+<text x="155" y="211" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#375469">form a countable signature.</text>
+<text x="155" y="277" font-family="Consolas, Liberation Mono, monospace" font-size="14.6" font-weight="400" text-anchor="middle" fill="#5b458a">MacLane.source_symbols</text>
+<path d="M155 320 V352" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<rect x="29" y="354" width="252" height="78" rx="10" fill="#ede9fa" stroke="none" stroke-width="1.4"/>
+<text x="155" y="384" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#5b458a">Countable signature</text>
+<text x="155" y="412" font-family="Consolas, Liberation Mono, monospace" font-size="15" font-weight="400" text-anchor="middle" fill="#5b458a">MacLane.source_countable</text>
+<path d="M155 432 C155 460 335 444 335 474" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<text x="425" y="115" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1c537e">COMPLETENESS</text>
+<rect x="299" y="132" width="252" height="188" rx="10" fill="#ffffff" stroke="#c5d3dd" stroke-width="1.4"/>
+<text x="425" y="163" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#14344b">Term model</text>
+<text x="425" y="190" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#375469">A saturated branch yields</text>
+<text x="425" y="211" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#375469">a countable model.</text>
+<text x="425" y="277" font-family="Consolas, Liberation Mono, monospace" font-size="14.6" font-weight="400" text-anchor="middle" fill="#1c537e">Ground.countable_model</text>
+<path d="M425 320 V352" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<rect x="299" y="354" width="252" height="78" rx="10" fill="#e0eefb" stroke="none" stroke-width="1.4"/>
+<text x="425" y="384" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#1c537e">Source model</text>
+<text x="425" y="412" font-family="Consolas, Liberation Mono, monospace" font-size="15" font-weight="400" text-anchor="middle" fill="#1c537e">Ground.completeness</text>
+<path d="M425 432 C425 460 475 444 475 474" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<text x="695" y="115" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#006456">MODEL TRANSFER</text>
+<rect x="569" y="132" width="252" height="188" rx="10" fill="#ffffff" stroke="#c5d3dd" stroke-width="1.4"/>
+<text x="695" y="163" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#14344b">Bounded Separation</text>
+<text x="695" y="190" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#375469">The Scott shift supplies</text>
+<text x="695" y="211" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#375469">a coded bijection.</text>
+<text x="695" y="267" font-family="Consolas, Liberation Mono, monospace" font-size="14.6" font-weight="400" text-anchor="middle" fill="#006456">MacLane.core</text>
+<text x="695" y="287" font-family="Consolas, Liberation Mono, monospace" font-size="13.5" font-weight="400" text-anchor="middle" fill="#006456">BoundedBoffa.BoffaOver_to_NF</text>
+<path d="M695 320 V352" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<rect x="569" y="354" width="252" height="78" rx="10" fill="#d6f3ec" stroke="none" stroke-width="1.4"/>
+<text x="695" y="384" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#006456">Model of NF</text>
+<text x="695" y="412" font-family="Consolas, Liberation Mono, monospace" font-size="15" font-weight="400" text-anchor="middle" fill="#006456">MacLane.modelTransfer</text>
+<path d="M695 432 C695 460 645 444 645 474" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<text x="965" y="115" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1c537e">SOUNDNESS</text>
+<rect x="839" y="132" width="252" height="188" rx="10" fill="#ffffff" stroke="#c5d3dd" stroke-width="1.4"/>
+<text x="965" y="163" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#14344b">Tableau rules</text>
+<text x="965" y="190" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#375469">A model rules out a finite</text>
+<text x="965" y="211" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#375469">refutation of its theory.</text>
+<text x="965" y="247" font-family="Consolas, Liberation Mono, monospace" font-size="14.6" font-weight="400" text-anchor="middle" fill="#1c537e">Tableau.sound</text>
+<text x="965" y="267" font-family="Consolas, Liberation Mono, monospace" font-size="14.6" font-weight="400" text-anchor="middle" fill="#1c537e">Ground.laws</text>
+<text x="965" y="287" font-family="Consolas, Liberation Mono, monospace" font-size="14.6" font-weight="400" text-anchor="middle" fill="#1c537e">Ground.witness</text>
+<text x="965" y="307" font-family="Consolas, Liberation Mono, monospace" font-size="14.6" font-weight="400" text-anchor="middle" fill="#1c537e">Ground.locality</text>
+<path d="M965 320 V352" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<rect x="839" y="354" width="252" height="78" rx="10" fill="#e0eefb" stroke="none" stroke-width="1.4"/>
+<text x="965" y="384" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#1c537e">No refutation</text>
+<text x="965" y="412" font-family="Consolas, Liberation Mono, monospace" font-size="15" font-weight="400" text-anchor="middle" fill="#1c537e">Ground.soundness</text>
+<path d="M965 432 C965 460 785 444 785 474" fill="none" stroke="#526e80" stroke-width="2" stroke-linejoin="round" marker-end="url(#end)"/>
+<rect x="230" y="476" width="660" height="76" rx="10" fill="#103d52" stroke="none" stroke-width="1.4"/>
+<text x="560" y="508" font-family="Arial, Liberation Sans, sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#ffffff">Con(B)  →  Con(NF)</text>
+<text x="560" y="535" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#ddf2f6">StrictHomogeneity.MacLane.conNF_of_conBoffaMacLane</text>
+</svg>

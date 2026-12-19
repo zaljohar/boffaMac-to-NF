@@ -17,6 +17,16 @@ The badge tracks the latest verification on `main`. Both runs below passed on [c
 
 GitHub requires sign-in for ZIP downloads and retains these artifacts for 90 days. The [archived rebuild report](evidence/REPORT.md) lists each lock and audit with its supporting evidence.
 
+## Dependency graph
+
+[![Proof graph showing the four theorem inputs to the relative consistency result](docs/dependencies/proof.svg)](docs/dependencies/)
+
+The [main theorem](Boffa-MacLane-to-NF/Consistency.lean) uses source countability, completeness, bounded model transfer and soundness. Its type and proof reach **500 project declarations across 28 modules**, including the theorem itself.
+
+- [Module graph](docs/dependencies/modules.svg) shows all 42 Lean modules and 45 direct project imports.
+- [Interactive explorer](docs/dependencies/explorer.html) lets you trace any of the 1,977 safe declarations, including the 17 frozen results and seven audit theorems. Choose **Download raw file** and open the HTML locally.
+- [Graph guide and reproduction instructions](docs/dependencies/) explain the arrows and how Lean identifies the dependencies.
+
 ## Where to start
 
 | Item | Location |
