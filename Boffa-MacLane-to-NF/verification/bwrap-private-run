@@ -1,0 +1,9 @@
+#!/usr/bin/python3
+"""Add a private /run before Lake's /run/user mount on hosts missing /run/user."""
+import os,sys
+a=sys.argv[1:]
+for i in range(len(a)-1):
+    if a[i:i+2]==["--tmpfs","/run/user"]:
+        a[i:i]=["--tmpfs","/run"]
+        break
+os.execv("/usr/bin/bwrap",["bwrap",*a])
