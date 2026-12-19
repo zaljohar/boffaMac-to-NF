@@ -1,0 +1,28 @@
+Challenge 17/17 exact matches to corresponding ZIP export, including all bound names and binder information.
+Solution 17/17 exact matches to corresponding ZIP export, including all bound names and binder information.
+safe 17/17 exact matches to corresponding ZIP export, including all bound names and binder information.
+endpoints 17/17 exact matches to corresponding ZIP export, including all bound names and binder information.
+PASS Frozen.concrete StrictHomogeneity.MacLane.conNF_of_conBoffaMacLane fbe62fa4a6897b3745a3f2d0c59ec98eca9669052caa6b96ba34d58cf2d6cad2 unchanged
+PASS Frozen.refutations StrictHomogeneity.MacLane.no_refutation_transfer 1659a377651bdf4f7eecbc2cc32df847ab6f4495e3ff91616e65baf543062980 unchanged
+PASS Frozen.models StrictHomogeneity.MacLane.modelTransfer 1325e8e31b485949fdd19817aa1459f6025ff8c37a34aae0075735d08b2318bd unchanged
+PASS Frozen.source StrictHomogeneity.MacLane.boffa_iff a5bbaba013c3281a8d836ec930034e58be9214a330a884ff4aac0accc940de0e unchanged
+PASS Frozen.baseSemantics StrictHomogeneity.MacLane.eval_base e9fd2aab4fade643cd7b4e42c7384f4c4406301377b9bec47f6aab06e89555c6 unchanged
+PASS Frozen.leastRank StrictHomogeneity.MacLane.rank_exists_unique b71ee2a9d8f82d23ea0f14e63661a502c1d862088d09a5e1d02853e64d8a5662 unchanged
+PASS Frozen.rankComparison StrictHomogeneity.MacLane.cmp_iff_separating_stage cec8d58ee520ce3584aede2aacba1c15d6bf9c8f161822efbca9cdd620205d21 unchanged
+PASS Frozen.sound Ground.soundness 0aa61d6d512d8a3742d4d35f72702aebc1f77bf4ffe623a74d739ca2d07962fd unchanged
+PASS Frozen.complete Ground.completeness 18eae8d4edea892886c689a862eca2955eb22f5f426e83e8022854046f2dc7fc unchanged
+PASS Frozen.finiteSupport Ground.finite_support 4c7ef2e4c426599de04665fcc24b2d6684b95a73ae24fe83e44a2fe2e77cc1dc unchanged
+PASS Frozen.countableNF StrictHomogeneity.MacLane.countable_nf_of_conBoffaMacLane 22f6c5547d7c0d5fb965a7d6e613724417ceedf817788af3e272636987771b69 unchanged
+PASS Frozen.finiteTransfer StrictHomogeneity.MacLane.finite_contradiction_transfer 8369f78b0034fc8e1274c014e42f35b8ead29a0b723f1e8cc382a8bac3f37b9d unchanged
+PASS Frozen.bounded StrictHomogeneity.BoundedBoffa.BoffaOver_to_NF 1ef3d9c69da13aca7b9d8caa2d3aacd89bf58d2410438a291f6bb95720abca94 unchanged
+PASS Frozen.minimal StrictHomogeneity.BoundedBoffa.MinimalBoffa_to_NF 82013536f36bd1edc1fa513cf029fba0e49c3de951577b1c14b18c7ae264e2f0 unchanged
+PASS Frozen.boundedShift StrictHomogeneity.BoundedBoffa.NF_from_shift 0737d359b42af896798090cc751a6e2e49089c4de78a92246285d2f3f0658895 unchanged
+  Differences in bound names between Solution and Challenge [(['x._@.Mathlib.Basic.FunLike.Basic.2582841819._hygCtx._hyg.11', 'default'], ['x', 'default']), (['x._@.Mathlib.Basic.FunLike.Basic.2582841819._hygCtx._hyg.11', 'default'], ['x', 'default'])]
+  Differences in bound names between Solution and safe [(['x._@.Mathlib.Basic.FunLike.Basic.2582841819._hygCtx._hyg.11', 'default'], ['a._@._internal._hyg.0', 'default']), (['x._@.Mathlib.Basic.FunLike.Basic.2582841819._hygCtx._hyg.11', 'default'], ['a._@._internal._hyg.0', 'default']), (['a._@._internal._hyg.0', 'default'], ['x._@.StrictHomogeneity.Tower.1401853387._hygCtx._hyg.18', 'default'])]
+PASS Frozen.full StrictHomogeneity.WeakBoffa.BoffaOver_to_NF 5c494701ca02937d61c8683a4d5ff46b496052125d6af6e7f5f18c8e797ae451 unchanged
+PASS Frozen.fullShift StrictHomogeneity.WeakBoffa.NF_from_shift fa1c7bc51903a6969e63f2176542fcfa1f0faeae2ffdea9e9fc9629d1e5dfdbe unchanged
+  Differences in bound names between Solution and Challenge [(['x._@.Mathlib.Basic.FunLike.Basic.2582841819._hygCtx._hyg.11', 'default'], ['x', 'default']), (['x._@.Mathlib.Basic.FunLike.Basic.2582841819._hygCtx._hyg.11', 'default'], ['x', 'default'])]
+  Differences in bound names between Solution and safe [(['x._@.Mathlib.Basic.FunLike.Basic.2582841819._hygCtx._hyg.11', 'default'], ['a._@._internal._hyg.0', 'default']), (['x._@.Mathlib.Basic.FunLike.Basic.2582841819._hygCtx._hyg.11', 'default'], ['a._@._internal._hyg.0', 'default']), (['a._@._internal._hyg.0', 'default'], ['x._@.StrictHomogeneity.Tower.1401853387._hygCtx._hyg.18', 'default'])]
+17/17 exact theorem signatures unchanged in the new solution and both project exports.
+17/17 directly attached by a constant proof. All reference statements unchanged.
+All four export contexts agree up to bound names, with binder information preserved.

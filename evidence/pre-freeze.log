@@ -1,0 +1,11 @@
+Challenge.lean: OK
+Solution.lean: OK
+Control.lean: OK
+comparator.json: OK
+prim.txt: OK
+roots.txt: OK
+Challenge.ndjson: OK
+Control.ndjson: OK
+Solution.ndjson: OK
+endpoints.ndjson: OK
+safe.ndjson: OK

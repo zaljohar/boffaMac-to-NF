@@ -1,0 +1,18 @@
+{"meta": {"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9", "version": "4.36.0"}}}
+Challenge.ndjson 3a6ec92277a8f7f0d81fba1e52ec1ad8f072c53c6dbb604f2709f4e0dbbfc026
+Total 10569 {'types': 392, 'ctors': 489, 'recs': 394, 'def': 3222, 'quot': 4, 'thm': 6063, 'axiom': 3, 'opaque': 2}
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+All 17 comparison targets are present.
+PASS Challenge.ndjson
+{"meta": {"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9", "version": "4.36.0"}}}
+Solution.ndjson d913a771d45654207d8f27dbae0ff84a4b33af974f36662fb2abc7563e897ddd
+Total 10566 {'types': 392, 'ctors': 489, 'recs': 394, 'def': 3222, 'quot': 4, 'thm': 6060, 'axiom': 3, 'opaque': 2}
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+All 17 comparison targets are present.
+PASS Solution.ndjson
+{"meta": {"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9", "version": "4.36.0"}}}
+Control.ndjson e6ebc499192db178b8655f76b81f15d83cc1aa7e10efd3708174c357f5a8355f
+Total 10567 {'types': 392, 'ctors': 489, 'recs': 394, 'thm': 6061, 'def': 3222, 'quot': 4, 'axiom': 3, 'opaque': 2}
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+All 17 comparison targets are present.
+PASS Control.ndjson

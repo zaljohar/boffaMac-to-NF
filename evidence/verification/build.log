@@ -1,0 +1,487 @@
+⚠ [6420/6504] Built Tableau (3.5s)
+warning: Tableau.lean: imports `Mathlib.ModelTheory.Satisfiability` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Tableau.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6421/6504] Ran Tableau:irArts
+warning: Tableau.lean: imports `Mathlib.ModelTheory.Satisfiability` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Tableau.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6422/6504] Built Ground (5.4s)
+warning: Ground.lean: imports `Mathlib.ModelTheory.Satisfiability` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Ground.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6423/6504] Ran Ground:irArts
+warning: Ground.lean: imports `Mathlib.ModelTheory.Satisfiability` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Ground.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [6424/6504] Built TermModel (4.1s)
+✔ [6425/6504] Built Clauses (8.5s)
+⚠ [6428/6504] Built StrictHomogeneity.Syntax (16s)
+warning: StrictHomogeneity/Syntax.lean: imports `Mathlib.ModelTheory.Satisfiability` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StrictHomogeneity/Syntax.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6429/6504] Ran StrictHomogeneity.Syntax:irArts
+warning: StrictHomogeneity/Syntax.lean: imports `Mathlib.ModelTheory.Satisfiability` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StrictHomogeneity/Syntax.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [6430/6504] Built Realization (10s)
+✔ [6432/6504] Built StrictHomogeneity.Typing (7.7s)
+✔ [6434/6504] Built Completeness (5.9s)
+✔ [6436/6504] Built StrictHomogeneity.Tower (4.3s)
+⚠ [6438/6504] Built StrictHomogeneity.FirstOrder (3.8s)
+warning: StrictHomogeneity/FirstOrder.lean:24:0: Definition `StrictHomogeneity.structureOn` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+warning: StrictHomogeneity/FirstOrder.lean:90:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/FirstOrder.lean:91:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [6440/6504] Built StrictHomogeneity.Theory (4.4s)
+⚠ [6442/6504] Built StrictHomogeneity.Equivalence (4.7s)
+warning: StrictHomogeneity/Equivalence.lean:85:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/Equivalence.lean:86:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [6444/6504] Built StrictHomogeneity.TowerConsistency (3.7s)
+warning: StrictHomogeneity/TowerConsistency.lean:42:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/TowerConsistency.lean:135:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/TowerConsistency.lean:136:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [6446/6504] Built StrictHomogeneity.BoffaFinite (4.1s)
+warning: StrictHomogeneity/BoffaFinite.lean:115:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/BoffaFinite.lean:116:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ℹ [6448/6504] Built StrictHomogeneity.BoffaPermutations (3.6s)
+info: StrictHomogeneity/BoffaPermutations.lean:62:0: 'StrictHomogeneity.permutationData_satisfiable_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6450/6504] Built StrictHomogeneity.TypedAmbiguity (4.4s)
+info: StrictHomogeneity/TypedAmbiguity.lean:135:0: 'StrictHomogeneity.TypedFml.ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StrictHomogeneity/TypedAmbiguity.lean:214:0: 'StrictHomogeneity.TypedFml.homogeneous_to_ambiguousTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6452/6504] Built StrictHomogeneity.BoffaSeed (3.2s)
+warning: StrictHomogeneity/BoffaSeed.lean:19:25: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: StrictHomogeneity/BoffaSeed.lean:19:37: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: StrictHomogeneity/BoffaSeed.lean:19:49: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: StrictHomogeneity/BoffaSeed.lean:23:27: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: StrictHomogeneity/BoffaSeed.lean:23:39: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: StrictHomogeneity/BoffaSeed.lean:23:51: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+info: StrictHomogeneity/BoffaSeed.lean:93:0: 'StrictHomogeneity.data_from_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6454/6504] Built StrictHomogeneity.SeparationBridge (3.6s)
+info: StrictHomogeneity/SeparationBridge.lean:98:0: 'StrictHomogeneity.fullTheory_to_ambiguousTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6456/6504] Built StrictHomogeneity.Endpoints (3.0s)
+info: StrictHomogeneity/Endpoints.lean:20:0: 'StrictHomogeneity.seed_to_full_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6458/6504] Built StrictHomogeneity.DefinableMaps (3.7s)
+info: StrictHomogeneity/DefinableMaps.lean:185:0: 'StrictHomogeneity.DefinableMaps.lift_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6460/6504] Built StrictHomogeneity.DefinableBijections (4.8s)
+warning: StrictHomogeneity/DefinableBijections.lean:79:50: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: StrictHomogeneity/DefinableBijections.lean:79:62: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: StrictHomogeneity/DefinableBijections.lean:79:50: This simp argument is unused:
+  dif_neg ha
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hnot, false_or, ha, not_false_eq_true, hb, not_true_eq_false, false_and, and_false, or_false,
+    exchange, dif_pos hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: StrictHomogeneity/DefinableBijections.lean:79:62: This simp argument is unused:
+  dif_pos hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hnot, false_or, ha, not_false_eq_true, hb, not_true_eq_false, false_and, and_false, or_false,
+    exchange, dif_neg ha]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: StrictHomogeneity/DefinableBijections.lean:110:0: 'StrictHomogeneity.DefinableMaps.definable_seed_to_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6462/6504] Built StrictHomogeneity.Recoding (4.8s)
+warning: StrictHomogeneity/Recoding.lean:133:0: Definition `recodedBijection` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [6464/6504] Built StrictHomogeneity.CardinalTransport (3.8s)
+warning: StrictHomogeneity/CardinalTransport.lean:60:21: `Equiv.apply_eq_iff_eq_symm_apply` has been deprecated: Use `Equiv.eq_symm_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {α : Sort u_1} {β : Sort u_2} (e : α ≃ β) {x : β} {y : α}, y = e.symm x ↔ e y = x
+instead of
+  ∀ {α : Sort u} {β : Sort v} {x : α} {y : β} (f : α ≃ β), f x = y ↔ x = f.symm y
+warning: StrictHomogeneity/CardinalTransport.lean:63:15: `Equiv.apply_eq_iff_eq_symm_apply` has been deprecated: Use `Equiv.eq_symm_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {α : Sort u_1} {β : Sort u_2} (e : α ≃ β) {x : β} {y : α}, y = e.symm x ↔ e y = x
+instead of
+  ∀ {α : Sort u} {β : Sort v} {x : α} {y : β} (f : α ≃ β), f x = y ↔ x = f.symm y
+warning: StrictHomogeneity/CardinalTransport.lean:75:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+info: StrictHomogeneity/CardinalTransport.lean:201:0: 'StrictHomogeneity.DefinableMaps.cardinal_shift_to_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6466/6504] Built StrictHomogeneity.ScottBridge (3.5s)
+info: StrictHomogeneity/ScottBridge.lean:98:0: 'StrictHomogeneity.DefinableMaps.scott_shift_to_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6468/6504] Built StrictHomogeneity.PureReplacement (3.0s)
+info: StrictHomogeneity/PureReplacement.lean:109:0: 'StrictHomogeneity.DefinableMaps.paramReplacement_of_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6470/6504] Built StrictHomogeneity.ZFSource (4.2s)
+info: StrictHomogeneity/ZFSource.lean:118:0: 'StrictHomogeneity.DefinableMaps.scott_from_pure_ZF' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6472/6504] Built StrictHomogeneity.Main (3.2s)
+warning: StrictHomogeneity/Main.lean:30:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [6474/6504] Built StrictHomogeneity.CoherentTagged (8.5s)
+warning: StrictHomogeneity/CoherentTagged.lean:70:0: Definition `StrictHomogeneity.CoherentTagged.struct` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+warning: StrictHomogeneity/CoherentTagged.lean:193:0: Definition `StrictHomogeneity.CoherentTagged.finiteStructure` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+warning: StrictHomogeneity/CoherentTagged.lean:205:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/CoherentTagged.lean:212:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/CoherentTagged.lean:221:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/CoherentTagged.lean:232:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/CoherentTagged.lean:238:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/CoherentTagged.lean:244:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/CoherentTagged.lean:255:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/CoherentTagged.lean:264:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/CoherentTagged.lean:281:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/CoherentTagged.lean:282:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/CoherentTagged.lean:393:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: StrictHomogeneity/CoherentTagged.lean:453:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: StrictHomogeneity/CoherentTagged.lean:467:0: 'StrictHomogeneity.CoherentTagged.boffa_to_coherent_tagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StrictHomogeneity/CoherentTagged.lean:468:0: 'StrictHomogeneity.CoherentTagged.Hierarchy.F_coherent' depends on axioms: [propext, Classical.choice]
+info: StrictHomogeneity/CoherentTagged.lean:469:0: 'StrictHomogeneity.CoherentTagged.Hierarchy.tier_extensional' depends on axioms: [propext, Classical.choice]
+⚠ [6476/6504] Built StrictHomogeneity.TaggedPredication (6.7s)
+warning: StrictHomogeneity/TaggedPredication.lean:241:12: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: StrictHomogeneity/TaggedPredication.lean:259:0: 'StrictHomogeneity.CoherentTagged.Hierarchy.predication' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StrictHomogeneity/TaggedPredication.lean:260:0: 'StrictHomogeneity.CoherentTagged.Hierarchy.tagged_comprehension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: StrictHomogeneity/TaggedPredication.lean:261:0: 'StrictHomogeneity.CoherentTagged.Hierarchy.tagged_extensionality' depends on axioms: [propext, Classical.choice]
+⚠ [6478/6504] Built StrictHomogeneity.SingleFEndpoint (3.8s)
+warning: StrictHomogeneity/SingleFEndpoint.lean:81:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: StrictHomogeneity/SingleFEndpoint.lean:89:0: 'StrictHomogeneity.CoherentTagged.con_boffa_to_con_singleF' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StrictHomogeneity/SingleFEndpoint.lean:90:0: 'StrictHomogeneity.CoherentTagged.con_boffa_to_singleF_and_NF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6480/6504] Built StrictHomogeneity.ExactZF (4.6s)
+info: StrictHomogeneity/ExactZF.lean:159:0: 'StrictHomogeneity.ExactZF.full_implies_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6482/6504] Built StrictHomogeneity.ExactCTIPH (8.4s)
+warning: StrictHomogeneity/ExactCTIPH.lean:24:0: Definition `StrictHomogeneity.ExactFO.structureOn` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+warning: StrictHomogeneity/ExactCTIPH.lean:76:19: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: StrictHomogeneity/ExactCTIPH.lean:257:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/ExactCTIPH.lean:270:37: This simp argument is unused:
+  IsPowerSet
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [powerAx, P, hrel, hname, names]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: StrictHomogeneity/ExactCTIPH.lean:306:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/ExactCTIPH.lean:307:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/ExactCTIPH.lean:321:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/ExactCTIPH.lean:315:20: Variable name `hne` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hne
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: StrictHomogeneity/ExactCTIPH.lean:333:0: 'StrictHomogeneity.ExactFO.Target.exact_target_and_NF' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6484/6504] Built StrictHomogeneity.ExactBoffa (4.1s)
+warning: StrictHomogeneity/ExactBoffa.lean:89:145: This simp argument is unused:
+  Fin.snoc_castSucc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [scottFO, ScottOf, sat_inf, sat_ex, sat_mem, sat_all, sat_iff, sat_imp, sat_not, sat_equinoFO hp he,
+    eval_compileAt, val_v, val_wk, Fin.snoc_last]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: StrictHomogeneity/ExactBoffa.lean:176:0: 'StrictHomogeneity.ExactFO.Source.boffaZF_to_CTIPH_and_NF' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6486/6504] Built StrictHomogeneity.WeakBoffa (6.9s)
+info: StrictHomogeneity/WeakBoffa.lean:294:0: 'StrictHomogeneity.WeakBoffa.NF_from_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: StrictHomogeneity/WeakBoffa.lean:345:0: Definition `StrictHomogeneity.WeakBoffa.nfStructure` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+warning: StrictHomogeneity/WeakBoffa.lean:364:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/WeakBoffa.lean:405:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/WeakBoffa.lean:406:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: StrictHomogeneity/WeakBoffa.lean:411:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: StrictHomogeneity/WeakBoffa.lean:427:0: 'StrictHomogeneity.WeakBoffa.BoffaOver_to_NF' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6488/6504] Built StrictHomogeneity.BoundedBoffa (6.1s)
+warning: StrictHomogeneity/BoundedBoffa.lean:123:69: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+info: StrictHomogeneity/BoundedBoffa.lean:650:0: 'StrictHomogeneity.BoundedBoffa.NF_from_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StrictHomogeneity/BoundedBoffa.lean:651:0: 'StrictHomogeneity.BoundedBoffa.BoffaOver_to_NF' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StrictHomogeneity/BoundedBoffa.lean:653:0: 'StrictHomogeneity.BoundedBoffa.MinimalBoffa_to_NF' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6490/6504] Built StrictHomogeneity (4.1s)
+✔ [6492/6504] Built MacLane (7.7s)
+ℹ [6494/6504] Built TransferTests (8.2s)
+info: TransferTests.lean:131:0: 'SourceTests.core_iff' depends on axioms: [propext, Quot.sound]
+info: TransferTests.lean:132:0: 'SourceTests.minimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TransferTests.lean:133:0: 'SourceTests.cardinal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TransferTests.lean:134:0: 'SourceTests.source_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TransferTests.lean:135:0: 'SourceTests.extract_seed' depends on axioms: [Classical.choice, Quot.sound]
+info: TransferTests.lean:136:0: 'SourceTests.reflexive_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TransferTests.lean:278:0: 'SemanticTests.exact_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TransferTests.lean:279:0: 'SemanticTests.infinite_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TransferTests.lean:280:0: 'SemanticTests.higher_binder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TransferTests.lean:281:0: 'SemanticTests.repeated_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TransferTests.lean:282:0: 'SemanticTests.russell_rejected' depends on axioms: [propext, Quot.sound]
+info: TransferTests.lean:346:0: 'TransferTests.pullback' depends on axioms: [propext, Quot.sound]
+info: TransferTests.lean:347:0: 'TransferTests.same_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TransferTests.lean:348:0: 'TransferTests.nonzero_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TransferTests.lean:349:0: 'TransferTests.unique_at_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TransferTests.lean:350:0: 'TransferTests.independent_binders' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6496/6504] Built Consistency (4.7s)
+✔ [6498/6504] Built RankExistence (6.1s)
+✔ [6500/6504] Built Audits (3.7s)
+ℹ [6502/6504] Built BoffaMacLane (3.8s)
+info: BoffaMacLane.lean:8:0: theorem StrictHomogeneity.MacLane.conNF_of_conBoffaMacLane : Ground.Consistent StrictHomogeneity.MacLane.boffa →
+  Ground.Consistent StrictHomogeneity.WeakBoffa.NFTheory :=
+fun h => Ground.soundness (StrictHomogeneity.MacLane.modelTransfer (Ground.completeness h))
+info: BoffaMacLane.lean:9:0: 'StrictHomogeneity.MacLane.conNF_of_conBoffaMacLane' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoffaMacLane.lean:10:0: 'StrictHomogeneity.MacLane.no_refutation_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoffaMacLane.lean:11:0: 'StrictHomogeneity.MacLane.boffa_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoffaMacLane.lean:12:0: 'StrictHomogeneity.MacLane.rank_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoffaMacLane.lean:13:0: 'StrictHomogeneity.MacLane.cmp_iff_separating_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoffaMacLane.lean:14:0: 'Ground.soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoffaMacLane.lean:15:0: 'Ground.completeness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoffaMacLane.lean:16:0: 'Ground.finite_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoffaMacLane.lean:17:0: 'BoffaAudit.language' does not depend on any axioms
+info: BoffaMacLane.lean:18:0: 'BoffaAudit.axiom_fidelity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoffaMacLane.lean:19:0: 'BoffaAudit.schemes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoffaMacLane.lean:20:0: 'BoffaAudit.single_automorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoffaMacLane.lean:21:0: 'BoffaAudit.recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoffaMacLane.lean:22:0: 'BoffaAudit.dependencies' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoffaMacLane.lean:23:0: 'BoffaAudit.syntactic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6504 jobs).

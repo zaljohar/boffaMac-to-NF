@@ -1,0 +1,14 @@
+{"meta": {"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9", "version": "4.36.0"}}}
+endpoints.ndjson 9d6150529487fa85cae7db01247553aef5528c2822722531a0258b94af192db3
+Total 10625 {'types': 392, 'ctors': 489, 'recs': 394, 'def': 3236, 'thm': 6105, 'axiom': 3, 'quot': 4, 'opaque': 2}
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+All 58 selected theorem roots are present.
+PASS endpoints.ndjson
+{"meta": {"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9", "version": "4.36.0"}}}
+safe.ndjson c198e8a02186149d67357282d4669a28c2cb5bdcd1b38af49d6cdd4de676c140
+Total 12766 {'types': 436, 'ctors': 581, 'recs': 438, 'def': 3878, 'thm': 7424, 'axiom': 3, 'quot': 4, 'opaque': 2}
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+All 58 selected theorem roots are present.
+All 1977 safe project roots are present.
+Project records {'def': 682, 'thm': 1104, 'recs': 36, 'ctors': 119, 'types': 36}
+PASS safe.ndjson

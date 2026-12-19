@@ -1,0 +1,8 @@
+All six kernel runs accepted endpoints-paranoid
+All six kernel runs accepted safe-paranoid
+All six kernel runs accepted challenge-paranoid
+All six kernel runs accepted comparison
+Strict NanoDa accepted both exports and rejected the empty allowlist.
+The 17 statement comparisons passed and the changed main theorem was rejected.
+All five export digests match the inspected files.
+The 42-module build, inventory, source digests and seven audit theorems were checked.

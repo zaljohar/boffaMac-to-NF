@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Frozen.concrete",
+    "Frozen.refutations",
+    "Frozen.models",
+    "Frozen.source",
+    "Frozen.baseSemantics",
+    "Frozen.leastRank",
+    "Frozen.rankComparison",
+    "Frozen.sound",
+    "Frozen.complete",
+    "Frozen.finiteSupport",
+    "Frozen.countableNF",
+    "Frozen.finiteTransfer",
+    "Frozen.bounded",
+    "Frozen.minimal",
+    "Frozen.boundedShift",
+    "Frozen.full",
+    "Frozen.fullShift"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
